@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [1.0.9] - 2026-12-02
 
 ### Documentation
 
@@ -16,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Refresh shared configuration, Wrangler, tsdown, Vitest, Lodash types, and pnpm; remove pnpm release-age exemptions.
 - Replace the `skills` package and prepare hook with pnpm's native dependency-skill linking, and simplify deep cleaning.
 - Update GitHub release and dependency-update actions, and title automated dependency PRs `Update dependencies.`.
+- Run `chagent` during `pnpm release` and include the generated changelog in the version-bump commit.
+- Update the pnpm setup action used by CI and automated dependency updates, and refresh the repository metadata sync action.
+- Refresh the spell-check dictionary and use shared defaults to exclude the changelog from ESLint and CSpell and `chagent` from Knip's unused-dependency checks.
+- Drop obsolete pnpm build approvals for `sharp` and `unrs-resolver`, and exempt `chagent` 0.9.0 from pnpm's minimum release age.
+- Allow pnpm to link tsdown's bundled agent skill.
+- Simplify the fallback code for single words that receive no Google suggestions.
 
 ## [1.0.8] - 2026-10-12
 
@@ -110,9 +118,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use native `fetch` and replace `memoizee` with promise caching, leaving Lodash as the sole runtime dependency.
 - Set up pnpm, TypeScript, shared linting, Vitest tests, cross-platform CI, link checks, and release automation.
 
-[Unreleased]: https://github.com/kitschpatrol/you-mean/compare/v1.0.8...HEAD
 [1.0.4]: https://github.com/kitschpatrol/you-mean/releases/tag/v1.0.4
 [1.0.5]: https://github.com/kitschpatrol/you-mean/compare/v1.0.4...v1.0.5
 [1.0.6]: https://github.com/kitschpatrol/you-mean/compare/v1.0.5...v1.0.6
 [1.0.7]: https://github.com/kitschpatrol/you-mean/compare/v1.0.6...v1.0.7
 [1.0.8]: https://github.com/kitschpatrol/you-mean/compare/v1.0.7...v1.0.8
+[1.0.9]: https://github.com/kitschpatrol/you-mean/compare/v1.0.8...v1.0.9
