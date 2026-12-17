@@ -1,14 +1,23 @@
 allowBuilds:
-  esbuild: true
   workerd: true
 minimumReleaseAgeExclude:
-  - '@kitschpatrol/chagent@0.9.0'
-peerDependencyRules:
-  allowedVersions:
-    # Remove once the installed version declares ESLint 10 support.
-    # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
-    # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
-    eslint-plugin-jsx-a11y@6>eslint: ^10.0.0
+  - '@cloudflare/build-output-utils@1.0.4'
+  - '@cloudflare/config@1.3.0'
+  - '@cloudflare/runtime-types@1.0.6'
+  - '@cloudflare/vite-plugin@2.2.0'
+  - '@cloudflare/workerd-darwin-64@1.20261216.1'
+  - '@cloudflare/workerd-darwin-arm64@1.20261216.1'
+  - '@cloudflare/workerd-linux-64@1.20261216.1'
+  - '@cloudflare/workerd-linux-arm64@1.20261216.1'
+  - '@cloudflare/workerd-windows-64@1.20261216.1'
+  - '@cloudflare/workers-types@5.20261216.1'
+  - miniflare@5.20261216.0
+  - workerd@1.20261216.1
+overrides:
+  # Remove once the installed version declares ESLint 10 support.
+  # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
+  # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
+  'eslint-plugin-jsx-a11y@6>eslint:peer': ^10.0.0
 permissions:
   '@kitschpatrol/shared-config':
     skills: true

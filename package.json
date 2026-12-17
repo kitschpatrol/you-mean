@@ -35,10 +35,10 @@
 	"scripts": {
 		"build": "tsdown --tsconfig tsconfig.build.json --platform neutral --dts",
 		"clean-deep": "shx rm -f pnpm-lock.yaml && git clean -fdX",
-		"dev": "wrangler dev",
+		"dev": "cf dev",
 		"fix": "ksc fix",
 		"lint": "ksc lint",
-		"release": "bumpp --commit 'Release: %s' --all --execute 'chagent' && pnpm build && wrangler deploy",
+		"release": "bumpp --commit 'Release: %s' --all --execute 'chagent' && pnpm build && cf deploy",
 		"test": "vitest run --exclude \"**/*.integration.test.ts\"",
 		"test:integration": "vitest run test/index.integration.test.ts"
 	},
@@ -46,20 +46,22 @@
 		"lodash": "^4.18.1"
 	},
 	"devDependencies": {
-		"@kitschpatrol/chagent": "^0.9.0",
-		"@kitschpatrol/dict-en-wiktionary": "^1.6.1",
+		"@cloudflare/vite-plugin": "^2.2.0",
+		"@kitschpatrol/chagent": "^0.10.0",
+		"@kitschpatrol/dict-en-wiktionary": "^1.7.0",
 		"@kitschpatrol/shared-config": "^8.15.0",
 		"@types/lodash": "^4.17.28",
 		"@types/node": "~24.13.6",
 		"bumpp": "^12.3.0",
+		"cf": "^1.1.0",
 		"shx": "^0.4.0",
-		"tsdown": "^0.23.7",
+		"tsdown": "^0.23.10",
 		"typescript": "~6.0.3",
-		"vitest": "^5.1.2",
-		"wrangler": "^4.169.1"
+		"vite": "^8.4.4",
+		"vitest": "^5.1.2"
 	},
-	"packageManager": "pnpm@12.25.1",
+	"packageManager": "pnpm@12.29.0",
 	"engines": {
-		"node": "^24.16.0 || >=26.3.0"
+		"node": "^24.22.0 || >=26.12.0"
 	}
 }

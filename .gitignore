@@ -26,5 +26,6 @@ skills-lock.json
 vendor/
 
 # Customizations
+/.cloudflare
 /.wrangler
 /deno.lock
