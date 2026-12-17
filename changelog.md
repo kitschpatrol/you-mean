@@ -5,7 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+(Node.js support requirements have sometimes increased in minor or patch releases.)
+
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [1.0.10] - 2026-12-17
+
+### Changed
+
+- **Breaking:** Raise the package’s declared Node.js requirement from `^24.16.0 || >=26.3.0` to `^24.22.0 || >=26.12.0`.
+
+### Documentation
+
+- Update the deployment guide to explain the `cf deploy` step and where the Worker route is configured in `cloudflare.config.ts`.
+
+### Maintenance
+
+- Replace Wrangler with `cf` for `pnpm dev` and `pnpm release`, and move Worker settings into `cloudflare.config.ts`. Bundle the Worker with the Cloudflare Vite plugin, stripping dependency JSDoc while retaining license comments.
+- Keep Vitest running in plain Node with a dedicated configuration, register the Worker configuration and entry point with Knip, and ignore `.cloudflare/`.
+- Update pnpm to 12.29.0 and use a peer override to retain ESLint 10 compatibility with `eslint-plugin-jsx-a11y` 6.
+- Drop the obsolete esbuild build approval and chagent release-age exemption, and exempt selected Cloudflare tooling versions from pnpm’s minimum release age.
+- Refresh chagent, the spell-check dictionary, and tsdown.
+- Refresh the GitHub Actions for Node.js setup in CI and dependency updates, GitHub release notes, repository metadata sync, and automated dependency PRs.
 
 ## [1.0.9] - 2026-12-02
 
@@ -124,3 +145,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [1.0.7]: https://github.com/kitschpatrol/you-mean/compare/v1.0.6...v1.0.7
 [1.0.8]: https://github.com/kitschpatrol/you-mean/compare/v1.0.7...v1.0.8
 [1.0.9]: https://github.com/kitschpatrol/you-mean/compare/v1.0.8...v1.0.9
+[1.0.10]: https://github.com/kitschpatrol/you-mean/compare/v1.0.9...v1.0.10
