@@ -48,6 +48,8 @@ Response:
 }
 ```
 
+The deployed Worker reports version info at `https://frontiernerds.com/api/you-mean/version.json`.
+
 ### As a Node library
 
 _This package is not published to NPM, so module resolution is up to the user._

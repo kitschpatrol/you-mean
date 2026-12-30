@@ -1,5 +1,8 @@
 import { suggestify } from '../src/index'
 
+// Defined in vite.config.ts
+declare const VERSION_INFO: unknown
+
 const responseHeaders = {
 	'access-control-allow-origin': '*',
 	'content-type': 'application/json; charset=utf-8',
@@ -8,6 +11,10 @@ const responseHeaders = {
 export default {
 	async fetch(request: Request): Promise<Response> {
 		const url = new URL(request.url)
+
+		if (url.pathname === '/api/you-mean/version.json') {
+			return Response.json(VERSION_INFO, { headers: { 'cache-control': 'no-store' } })
+		}
 
 		if (url.pathname !== '/api/you-mean') {
 			// The route pattern needs a trailing wildcard to match query strings,
