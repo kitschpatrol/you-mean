@@ -50,6 +50,7 @@
 		"@kitschpatrol/chagent": "^0.10.0",
 		"@kitschpatrol/dict-en-wiktionary": "^1.7.0",
 		"@kitschpatrol/shared-config": "^8.15.0",
+		"@kitschpatrol/unplugin-mtow": "^1.0.0",
 		"@types/lodash": "^4.17.28",
 		"@types/node": "~24.13.6",
 		"bumpp": "^12.3.0",
