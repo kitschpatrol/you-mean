@@ -18,9 +18,9 @@ export default {
 
 		if (url.pathname !== '/api/you-mean') {
 			// The route pattern needs a trailing wildcard to match query strings,
-			// so stray paths under /api/you-mean land here too — hand them to
-			// the origin site for a proper 404 instead of answering from the worker
-			return fetch(request)
+			// so stray paths under /api/you-mean land here too. The zone has no
+			// origin server to pass them on to, so answer from the worker.
+			return new Response('Not found', { status: 404 })
 		}
 
 		const response: Record<string, unknown> = {}
