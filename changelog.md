@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [1.0.11] - 2026-12-31
+
+### Added
+
+- Serve the deployed Worker’s version metadata at `/api/you-mean/version.json` with `Cache-Control: no-store`, using `metascope` to generate the metadata at build time.
+
+### Fixed
+
+- Return a `404` directly from the Worker for unrecognized paths matching `/api/you-mean*`, avoiding requests to a nonexistent origin server.
+
+### Documentation
+
+- Document the deployed Worker’s `version.json` endpoint in the web API usage guide.
+
+### Maintenance
+
+- Check the Worker build against Cloudflare’s paid-tier limits with `@kitschpatrol/unplugin-mtow`.
+- Advance the Cloudflare Worker compatibility date from `2026-07-24` to `2026-12-17`.
+- Build the Worker with `cf build` and check deployment with `cf deploy --prebuilt --dry-run` in CI.
+- Use `git merge-base --is-ancestor` to verify that the default branch contains the tagged commit before creating a GitHub release.
+- Update pnpm to 12.31.0 and refresh `cf`, the Cloudflare Vite plugin, Vite, tsdown, chagent, the shared configuration, and Node.js types. Drop the explicit Cloudflare entry points from the Knip configuration.
+- Drop the Cloudflare tooling exemptions from pnpm’s minimum release age and exempt selected versions of `mtow`, `unplugin-mtow`, `lognow`, and `metascope`.
+
 ## [1.0.10] - 2026-12-17
 
 ### Changed
@@ -146,3 +169,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [1.0.8]: https://github.com/kitschpatrol/you-mean/compare/v1.0.7...v1.0.8
 [1.0.9]: https://github.com/kitschpatrol/you-mean/compare/v1.0.8...v1.0.9
 [1.0.10]: https://github.com/kitschpatrol/you-mean/compare/v1.0.9...v1.0.10
+[1.0.11]: https://github.com/kitschpatrol/you-mean/compare/v1.0.10...v1.0.11
